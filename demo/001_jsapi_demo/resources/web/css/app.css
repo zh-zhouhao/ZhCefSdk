@@ -1,0 +1,105 @@
+:root {
+  color-scheme: light;
+  font-family: "Microsoft YaHei", sans-serif;
+}
+
+/* 页面背景和默认文字颜色。 */
+body {
+  margin: 0;
+  color: #202124;
+  background: #f6f8fb;
+}
+
+main {
+  /* 限制内容宽度，避免宽屏下按钮和结果区域过度拉伸。 */
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 28px;
+}
+
+h1 {
+  margin: 0 0 8px;
+  font-size: 24px;
+}
+
+h2 {
+  font-size: 18px;
+}
+
+p {
+  line-height: 1.7;
+}
+
+code {
+  padding: 2px 5px;
+  border-radius: 4px;
+  background: #eef1f5;
+}
+
+.card {
+  /* 用卡片区分快捷调用和自定义输入两个学习场景。 */
+  margin: 18px 0;
+  padding: 18px;
+  background: #fff;
+  border: 1px solid #dfe3e8;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.actions {
+  /* 按钮数量可能随示例增加，允许在窄窗口中自动换行。 */
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.row {
+  /* 输入区采用“标签 - 输入框 - 按钮”的三列布局。 */
+  display: grid;
+  grid-template-columns: auto minmax(200px, 1fr) auto;
+  gap: 10px;
+  align-items: center;
+}
+
+label {
+  font-weight: 600;
+}
+
+input {
+  padding: 9px 11px;
+  border: 1px solid #b8c0cc;
+  border-radius: 6px;
+}
+
+button {
+  /* 统一按钮的可读性和点击区域。 */
+  padding: 9px 16px;
+  color: #fff;
+  background: #1558d6;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #0d47b5;
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid rgba(21, 88, 214, 0.3);
+  outline-offset: 2px;
+}
+
+pre {
+  /* 深色结果区便于阅读结构化 JSON 和错误信息。 */
+  min-height: 180px;
+  max-height: 330px;
+  overflow: auto;
+  padding: 14px;
+  color: #d8dee9;
+  background: #20252d;
+  border-radius: 8px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}

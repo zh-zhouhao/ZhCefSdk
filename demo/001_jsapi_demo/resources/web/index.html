@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- 示例页面只加载本地资源，避免页面依赖外部网络。 -->
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:">
+  <title>001_jsapi_demo</title>
+  <!-- CMake 会将这两个相对路径资源复制到 EXE 旁的 resources/web。 -->
+  <link rel="stylesheet" href="css/app.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <main>
+    <h1>001_jsapi_demo —— CMake find_package 链接 cef_sdk.dll</h1>
+    <p>这是一个<strong>完全独立</strong>的业务模块，只引用
+      <code>&lt;cef_sdk/cef_sdk.h&gt;</code> 并链接 <code>cef_sdk::cef_sdk</code>，
+      不接触任何 CEF 代码。</p>
+
+    <!-- 快捷按钮分别覆盖字符串、数字、整数、嵌套对象和 JSON 参数。 -->
+    <section class="card">
+      <h2>快捷示例</h2>
+      <div class="actions">
+        <button type="button" data-action="normalizeTitle">规范化文档标题（text）</button>
+        <button type="button" data-action="multiply">计算 6 × 7（math）</button>
+        <button type="button" data-action="fibonacci">计算斐波那契数 n=10（math）</button>
+        <button type="button" data-action="squareArea">计算正方形面积（math.GeometryModule）</button>
+        <button type="button" data-action="cubeVolume">计算立方体体积（math.GeometryModule.SolidGeometryModule）</button>
+        <button type="button" data-action="createTask">创建任务记录（task）</button>
+      </div>
+    </section>
+
+    <!-- 这个区域允许输入任意姓名，观察参数从页面传入 C++ 后的返回值。 -->
+    <section class="card">
+      <h2>文档标题规范化</h2>
+      <div class="row">
+        <label for="titleInput">标题</label>
+        <input id="titleInput" value="  CEF SDK Demo  " maxlength="100">
+        <button id="customTitleButton" type="button">调用 text.normalizeTitle</button>
+      </div>
+    </section>
+
+    <!-- app.js 将 JSAPI 回调结果格式化后写入这个区域。 -->
+    <h2>返回结果</h2>
+    <pre id="out" aria-live="polite">正在初始化 JSAPI...</pre>
+  </main>
+</body>
+</html>

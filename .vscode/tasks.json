@@ -1,0 +1,48 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "debug: build 001_jsapi_demo",
+      "type": "process",
+      "command": "powershell.exe",
+      "args": [
+        "-NoLogo",
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}\\demo\\scripts\\vscode-debug.ps1",
+        "-Target",
+        "001_jsapi_demo"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}\\demo"
+      },
+      "problemMatcher": "$msCompile",
+      "group": "build"
+    },
+    {
+      "label": "debug: build 002_bidirectional_demo",
+      "type": "process",
+      "command": "powershell.exe",
+      "args": [
+        "-NoLogo",
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}\\demo\\scripts\\vscode-debug.ps1",
+        "-Target",
+        "002_bidirectional_demo"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}\\demo"
+      },
+      "problemMatcher": "$msCompile",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- 页面只加载本地脚本和样式，便于观察 CEF 本地资源加载过程。 -->
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:">
+  <title>002_bidirectional_demo</title>
+  <!-- CMake 会将这两个资源复制到 EXE 旁的 resources/web 目录。 -->
+  <link rel="stylesheet" href="css/app.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <main>
+    <h1>002_bidirectional_demo —— CEF 双向调用与返回</h1>
+    <p>本程序只依赖 <code>cef_sdk</code> 公共接口，不直接包含 CEF 头文件。</p>
+
+    <!-- 第一条链路由页面按钮触发。 -->
+    <section class="card">
+      <h2>1. JS 调用 C++，C++ 返回 callback</h2>
+      <p class="flow">JavaScript → bridge.echo → C++ → JavaScript callback</p>
+      <div class="row">
+        <label class="visually-hidden" for="echoInput">发送给 C++ 的文字</label>
+        <input id="echoInput" value="你好，C++">
+        <button id="callCppButton" type="button">JS 调用 C++</button>
+      </div>
+    </section>
+
+    <!-- 第二条链路由窗口原生菜单触发。 -->
+    <section class="card">
+      <h2>2. C++ 调用 JS，JS 把结果返回 C++</h2>
+      <p class="flow">原生菜单 → C++ ExecuteJavaScript → JS → bridge.returnToCpp → C++ callback 确认</p>
+      <p>点击窗口顶部菜单：<strong>双向调用 → C++ 调用 JS（等待返回）</strong>。</p>
+    </section>
+
+    <!-- app.js 将两条链路的请求、返回和错误写入日志区域。 -->
+    <h2>调用日志</h2>
+    <pre id="log" aria-live="polite">正在初始化 JSBridge...</pre>
+  </main>
+</body>
+</html>

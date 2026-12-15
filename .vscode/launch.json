@@ -1,0 +1,29 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Debug 001_jsapi_demo",
+      "type": "cppvsdbg",
+      "request": "launch",
+      "program": "${workspaceFolder}\\demo\\out\\build\\windows-x64\\bin\\Debug\\001_jsapi_demo\\001_jsapi_demo.exe",
+      "args": [],
+      "stopAtEntry": false,
+      "cwd": "${workspaceFolder}\\demo\\out\\build\\windows-x64\\bin\\Debug\\001_jsapi_demo",
+      "environment": [],
+      "externalConsole": false,
+      "preLaunchTask": "debug: build 001_jsapi_demo"
+    },
+    {
+      "name": "Debug 002_bidirectional_demo",
+      "type": "cppvsdbg",
+      "request": "launch",
+      "program": "${workspaceFolder}\\demo\\out\\build\\windows-x64\\bin\\Debug\\002_bidirectional_demo\\002_bidirectional_demo.exe",
+      "args": [],
+      "stopAtEntry": false,
+      "cwd": "${workspaceFolder}\\demo\\out\\build\\windows-x64\\bin\\Debug\\002_bidirectional_demo",
+      "environment": [],
+      "externalConsole": false,
+      "preLaunchTask": "debug: build 002_bidirectional_demo"
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "version": 6,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 25,
+    "patch": 0
+  },
+  "configurePresets": [
+    {
+      "name": "windows-x64",
+      "displayName": "Windows x64 (Visual Studio 2022)",
+      "description": "Configure demo against the sibling cef-sdk package.",
+      "generator": "Visual Studio 17 2022",
+      "architecture": {
+        "value": "x64",
+        "strategy": "set"
+      },
+      "binaryDir": "${sourceDir}/out/build/windows-x64",
+      "installDir": "${sourceDir}/out/package/demo",
+      "cacheVariables": {
+        "CMAKE_PREFIX_PATH": "${sourceDir}/../cef-sdk/out/package/cef-sdk",
+        "CMAKE_INSTALL_PREFIX": "${sourceDir}/out/package/demo",
+        "CMAKE_CONFIGURATION_TYPES": "Debug;Release"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "debug",
+      "displayName": "Build Debug",
+      "configurePreset": "windows-x64",
+      "configuration": "Debug"
+    },
+    {
+      "name": "release",
+      "displayName": "Build Release",
+      "configurePreset": "windows-x64",
+      "configuration": "Release"
+    },
+    {
+      "name": "install-debug",
+      "displayName": "Build and install Debug package",
+      "configurePreset": "windows-x64",
+      "configuration": "Debug",
+      "targets": [
+        "install"
+      ]
+    },
+    {
+      "name": "install-release",
+      "displayName": "Build and install Release package",
+      "configurePreset": "windows-x64",
+      "configuration": "Release",
+      "targets": [
+        "install"
+      ]
+    }
+  ],
+  "workflowPresets": [
+    {
+      "name": "package-all",
+      "displayName": "Build and package Debug + Release",
+      "steps": [
+        {
+          "type": "configure",
+          "name": "windows-x64"
+        },
+        {
+          "type": "build",
+          "name": "install-debug"
+        },
+        {
+          "type": "build",
+          "name": "install-release"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+{
+  "cmake.sourceDirectory": "${workspaceFolder}/demo",
+  "cmake.useCMakePresets": "always",
+  "cmake.configureOnOpen": false
+}

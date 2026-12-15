@@ -1,0 +1,7 @@
+{
+  "001_jsapi_demo": {
+    "TextModule": "text",
+    "MathModule": "math",
+    "TaskModule": "task"
+  }
+}

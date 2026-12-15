@@ -1,0 +1,13 @@
+cef_sdk provides the CMake target cef_sdk::cef_sdk.
+
+    find_package(cef_sdk CONFIG REQUIRED)
+    target_link_libraries(your_app PRIVATE cef_sdk::cef_sdk)
+    cef_sdk_deploy_runtime(your_app)
+
+Include either the canonical header:
+
+    #include <cef_sdk/cef_sdk.h>
+
+or the source-compatible wrapper:
+
+    #include <cef_sdk.h>

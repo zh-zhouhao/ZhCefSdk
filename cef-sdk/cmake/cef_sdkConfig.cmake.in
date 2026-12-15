@@ -1,0 +1,28 @@
+@PACKAGE_INIT@
+
+include("${CMAKE_CURRENT_LIST_DIR}/cef_sdkTargets.cmake")
+
+set_property(TARGET cef_sdk::cef_sdk PROPERTY
+    MAP_IMPORTED_CONFIG_RELWITHDEBINFO Release)
+set_property(TARGET cef_sdk::cef_sdk PROPERTY
+    MAP_IMPORTED_CONFIG_MINSIZEREL Release)
+
+set(cef_sdk_RUNTIME_RELEASE_DIR "${PACKAGE_PREFIX_DIR}/bin")
+set(cef_sdk_RUNTIME_DEBUG_DIR "${PACKAGE_PREFIX_DIR}/debug/bin")
+
+# Copy cef_sdk.dll, CEF DLLs and CEF resources beside a consumer executable.
+function(cef_sdk_deploy_runtime target_name)
+    if(NOT TARGET "${target_name}")
+        message(FATAL_ERROR
+            "cef_sdk_deploy_runtime: '${target_name}' is not a CMake target")
+    endif()
+
+    add_custom_command(TARGET "${target_name}" POST_BUILD
+        COMMAND "${CMAKE_COMMAND}" -E copy_directory
+            "$<IF:$<CONFIG:Debug>,${cef_sdk_RUNTIME_DEBUG_DIR},${cef_sdk_RUNTIME_RELEASE_DIR}>"
+            "$<TARGET_FILE_DIR:${target_name}>"
+        COMMENT "Deploying cef_sdk and CEF runtime for ${target_name}"
+        VERBATIM)
+endfunction()
+
+check_required_components(cef_sdk)

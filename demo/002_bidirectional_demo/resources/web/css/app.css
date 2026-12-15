@@ -1,0 +1,110 @@
+:root {
+  color-scheme: light;
+  font-family: "Microsoft YaHei", sans-serif;
+}
+
+/* 页面基础颜色和默认字体。 */
+body {
+  margin: 0;
+  color: #202124;
+  background: #f6f8fb;
+}
+
+main {
+  /* 限制内容宽度，保持流程说明和日志的可读性。 */
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 28px;
+}
+
+h1 {
+  margin: 0 0 8px;
+  font-size: 24px;
+}
+
+h2 {
+  font-size: 18px;
+}
+
+p {
+  line-height: 1.7;
+}
+
+code {
+  padding: 2px 5px;
+  border-radius: 4px;
+  background: #eef1f5;
+}
+
+.card {
+  /* 用卡片区分两条调用链路。 */
+  margin: 18px 0;
+  padding: 18px;
+  background: #fff;
+  border: 1px solid #dfe3e8;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.flow {
+  /* 用等宽字体展示调用时序。 */
+  color: #1558d6;
+  font-family: Consolas, monospace;
+}
+
+.row {
+  /* 输入框和按钮横向排列。 */
+  display: flex;
+  gap: 10px;
+}
+
+input {
+  flex: 1;
+  padding: 9px 11px;
+  border: 1px solid #b8c0cc;
+  border-radius: 6px;
+}
+
+button {
+  /* 统一按钮的点击区域和视觉样式。 */
+  padding: 9px 16px;
+  color: #fff;
+  background: #1558d6;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #0d47b5;
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid rgba(21, 88, 214, 0.3);
+  outline-offset: 2px;
+}
+
+pre {
+  /* 日志区域使用深色背景，并允许内容滚动。 */
+  min-height: 210px;
+  max-height: 330px;
+  overflow: auto;
+  padding: 14px;
+  color: #d8dee9;
+  background: #20252d;
+  border-radius: 8px;
+  white-space: pre-wrap;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
